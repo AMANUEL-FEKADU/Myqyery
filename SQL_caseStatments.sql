@@ -58,6 +58,19 @@ end ) over () averageCUst
  from sales.Customers
 
  -- conditional aggregaiton
+ -- count how many times a customer made an order with sales greater than 30
+ select 
+ CustomerID,
+ 
+ sum(case
+	when Sales>30 then 1
+	else 0
+end) as totalorderpercustomergreat30,
+count(*) totalorder
+ from sales.Orders
+ group by CustomerID
+
+
 
 
 
